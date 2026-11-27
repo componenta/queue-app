@@ -16,6 +16,7 @@ use Componenta\Queue\Message;
 use Componenta\Queue\MessageHandlerInterface;
 use Componenta\Queue\ProcessingContext;
 use InvalidArgumentException;
+use ReflectionClass;
 use Throwable;
 
 /** Creates one DI lifetime per message and completes its owned cleanup before returning. */
@@ -84,6 +85,10 @@ final readonly class ScopedMessageHandler implements MessageHandlerInterface
     {
         if (!is_string($id)) {
             return false;
+        }
+        // Inspect already declared PHP aliases without causing application autoloading.
+        if (class_exists($id, false) || interface_exists($id, false)) {
+            $id = (new ReflectionClass($id))->getName();
         }
         $id = strtolower(ltrim($id, '\\'));
         return $id === strtolower(Message::class) || $id === strtolower(ProcessingContext::class) || $id === strtolower(MessageCleanupInterface::class);
