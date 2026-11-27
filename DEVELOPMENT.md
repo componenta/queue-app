@@ -8,8 +8,8 @@ Source baseline reviewed on 2026-11-27. The machine-readable authority is [tests
 
 | Package | Development version | Exact source |
 | --- | --- | --- |
-| `componenta/queue` | `1.0.x-dev` | [4070e7463d73ceaebacf832008dd0fa0e49fd648](https://github.com/componenta/queue/commit/4070e7463d73ceaebacf832008dd0fa0e49fd648) |
-| `componenta/app` | `6.0.x-dev` | [d2c1a5a0b41a343dcb408e165986203e1179e712](https://github.com/componenta/app/commit/d2c1a5a0b41a343dcb408e165986203e1179e712) |
+| `componenta/queue` | `1.0.x-dev` | [b8c08bb895d6a001cea927fbb050fbf31d04c48b](https://github.com/componenta/queue/commit/b8c08bb895d6a001cea927fbb050fbf31d04c48b) |
+| `componenta/app` | `6.0.x-dev` | [0e887ed8e14f7672483a021b196e97347f8b03d1](https://github.com/componenta/app/commit/0e887ed8e14f7672483a021b196e97347f8b03d1) |
 | `componenta/di` | `6.0.x-dev` | [e4f19ab9a9f6bd18da85fc52c8d478433a32baec](https://github.com/componenta/di/commit/e4f19ab9a9f6bd18da85fc52c8d478433a32baec) |
 | `componenta/config` | `4.0.x-dev` | [4685e71d86500a7b51f4a773bb3022dd787fba7f](https://github.com/componenta/config/commit/4685e71d86500a7b51f4a773bb3022dd787fba7f) |
 | `componenta/class-finder` | `2.2.x-dev` | [59cfaaa19b9c9c1abaf14464a007dbe9754162b4](https://github.com/componenta/class-finder/commit/59cfaaa19b9c9c1abaf14464a007dbe9754162b4) |
