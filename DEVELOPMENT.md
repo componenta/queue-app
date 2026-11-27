@@ -8,7 +8,7 @@ Source baseline reviewed on 2026-11-27. The machine-readable authority is [tests
 
 | Package | Development version | Exact source |
 | --- | --- | --- |
-| `componenta/queue` | `1.0.x-dev` | [906f510688bbc7b1fabd2e4ef23c0f1130fe015b](https://github.com/componenta/queue/commit/906f510688bbc7b1fabd2e4ef23c0f1130fe015b) |
+| `componenta/queue` | `1.0.x-dev` | [4070e7463d73ceaebacf832008dd0fa0e49fd648](https://github.com/componenta/queue/commit/4070e7463d73ceaebacf832008dd0fa0e49fd648) |
 | `componenta/app` | `6.0.x-dev` | [d2c1a5a0b41a343dcb408e165986203e1179e712](https://github.com/componenta/app/commit/d2c1a5a0b41a343dcb408e165986203e1179e712) |
 | `componenta/di` | `6.0.x-dev` | [e4f19ab9a9f6bd18da85fc52c8d478433a32baec](https://github.com/componenta/di/commit/e4f19ab9a9f6bd18da85fc52c8d478433a32baec) |
 | `componenta/config` | `4.0.x-dev` | [4685e71d86500a7b51f4a773bb3022dd787fba7f](https://github.com/componenta/config/commit/4685e71d86500a7b51f4a773bb3022dd787fba7f) |
@@ -51,6 +51,8 @@ Acknowledged
 
 The implementation followed red/green development against public behavior. Focused initial runs failed because the requested routing, scope, and App integration classes were absent. Later regression tests first reproduced concrete defects: runtime service decoration through DI could replace the injected message, a structurally valid prepared map could drop or substitute an explicit route, and a referenced dependency section could receive message-local services and break the next message. The implementation now rejects those definitions, invalidates those payloads, and detaches definition section references before adding runtime services.
 
+A later public DI probe showed that an already declared PHP class/interface alias could bypass the runtime-service guard. Three regression cases first failed for aliases of `Message`, `ProcessingContext` and `MessageCleanupInterface`. The guard now resolves already declared names without invoking autoloading. An ordinary application-service alias remains valid, and an unresolved service ID does not trigger autoload during validation. The full package suite passed **29 tests / 71 assertions**, maximum-level PHPStan and PSR-12 checks on the reviewed App source.
+
 The package tests use actual App `ConfigFactory`, `ApplicationBuildRunner`, `BuildStore`, and actual DI `ContainerFactory`. They cover:
 
 - Exact alias/schema admission and duplicate rejection before handler creation.
@@ -70,7 +72,7 @@ The prepared map is a trusted application build artifact, subject to App's file 
 
 The [separate ecosystem fixture](integration/ecosystem/README.md) installs all five
 queue packages and runs the real PostgreSQL / Console / App / CQRS composition.
-Its four scenarios and 68 assertions supplement the 25 package scenarios and 63
+Its four scenarios and 68 assertions supplement the 29 package scenarios and 71
 assertions. It includes source and prepared App startup, tenant isolation, cleanup
 before acknowledgment, cleanup failure with console redrive, and exact publication
 recovery. Its dependencies do not become queue-app runtime requirements.
