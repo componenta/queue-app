@@ -2,27 +2,27 @@
     {
         "repository": "componenta/queue",
         "path": "componenta-queue",
-        "commit": "b8c08bb895d6a001cea927fbb050fbf31d04c48b"
+        "commit": "ea9a01a0d045c1b89242eacb9151c48d283d712b"
     },
     {
         "repository": "componenta/queue-cycle",
         "path": "componenta-queue-cycle",
-        "commit": "043ecdc4c66a671e992dcd3c0e22c30713a638dc"
+        "commit": "03fa7f6c6285145bd2f06ac00043a1e24d147d50"
     },
     {
         "repository": "componenta/queue-console",
         "path": "componenta-queue-console",
-        "commit": "b2c419cef2b7998b73064aae2426127536b1330b"
+        "commit": "14daeea282b5d19866fe92383bcaa31720c61712"
     },
     {
         "repository": "componenta/cqrs-queue",
         "path": "componenta-cqrs-queue",
-        "commit": "f5fa49eb8deac84b23e38f18ca6756f62761c30b"
+        "commit": "719a05ccecce4539ffdd2a53476dcb34c1624d64"
     },
     {
         "repository": "componenta/app",
         "path": "queue-dependencies/app",
-        "commit": "0e887ed8e14f7672483a021b196e97347f8b03d1"
+        "commit": "b37525bc27f8f91f451afa2fa21bc666d32cb1a9"
     },
     {
         "repository": "componenta/cqrs",

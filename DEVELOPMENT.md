@@ -8,8 +8,8 @@ Source baseline reviewed on 2026-11-27. The machine-readable authority is [tests
 
 | Package | Development version | Exact source |
 | --- | --- | --- |
-| `componenta/queue` | `1.0.x-dev` | [b8c08bb895d6a001cea927fbb050fbf31d04c48b](https://github.com/componenta/queue/commit/b8c08bb895d6a001cea927fbb050fbf31d04c48b) |
-| `componenta/app` | `6.0.x-dev` | [0e887ed8e14f7672483a021b196e97347f8b03d1](https://github.com/componenta/app/commit/0e887ed8e14f7672483a021b196e97347f8b03d1) |
+| `componenta/queue` | `1.0.x-dev` | [ea9a01a0d045c1b89242eacb9151c48d283d712b](https://github.com/componenta/queue/commit/ea9a01a0d045c1b89242eacb9151c48d283d712b) |
+| `componenta/app` | `6.0.x-dev` | [b37525bc27f8f91f451afa2fa21bc666d32cb1a9](https://github.com/componenta/app/commit/b37525bc27f8f91f451afa2fa21bc666d32cb1a9) |
 | `componenta/di` | `6.0.x-dev` | [e4f19ab9a9f6bd18da85fc52c8d478433a32baec](https://github.com/componenta/di/commit/e4f19ab9a9f6bd18da85fc52c8d478433a32baec) |
 | `componenta/config` | `4.0.x-dev` | [4685e71d86500a7b51f4a773bb3022dd787fba7f](https://github.com/componenta/config/commit/4685e71d86500a7b51f4a773bb3022dd787fba7f) |
 | `componenta/class-finder` | `2.2.x-dev` | [59cfaaa19b9c9c1abaf14464a007dbe9754162b4](https://github.com/componenta/class-finder/commit/59cfaaa19b9c9c1abaf14464a007dbe9754162b4) |
@@ -34,7 +34,7 @@ php examples/scoped-worker.php
 
 Development path repositories affect this root fixture only. They preserve the upstream declared `*.x-dev` compatibility identities. Only the seven pinned packages receive explicit `@dev` allowances; the fixture keeps stable minimum stability for other dependencies. Remaining dependencies use Composer's normal resolver with stable versions preferred. Lock files are local artifacts; the pinned Componenta sources are explicit in version control.
 
-`composer check` runs Pest, PHPStan at maximum level with no ignored errors or baseline, and the PSR-12 style check. `composer cs:fix` formats only this package's `src`, `tests`, `tools`, and `examples`. The independent `integration/ecosystem` fixture has its own dependency graph and verification; the package formatter does not descend into it or its vendor directory.
+`composer check` runs Pest, PHPStan at maximum level with no ignored errors or baseline, and the PSR-12 style check. `composer cs:fix` formats only this package's `src`, `tests`, `tools`, `examples`, and `benchmarks`. The independent `integration/ecosystem` fixture has its own dependency graph and verification; the package formatter does not descend into it or its vendor directory.
 
 The example's output is:
 
@@ -67,6 +67,29 @@ The package tests use actual App `ConfigFactory`, `ApplicationBuildRunner`, `Bui
 Assertions about worker outcomes are performed outside handlers, so the worker cannot swallow assertion failures as ordinary business exceptions. Test doubles record effects or make unintended discovery/service creation fail; they do not replace the framework integration under test.
 
 The prepared map is a trusted application build artifact, subject to App's file validation. It is not a security boundary against application code that can rewrite deployment artifacts or execute arbitrary DI factories. The required-artifact semantic fallback limitation is documented in both READMEs.
+
+## Full review and benchmark validation
+
+The [five-package review](https://github.com/componenta/queue/blob/ea9a01a0d045c1b89242eacb9151c48d283d712b/docs/full-review.md)
+records the architecture, stability, security boundaries and measured performance.
+The App suite was repeated with the exact dependencies above: **29 tests / 71
+assertions**, maximum-level PHPStan and PSR-12 checks passed. The real scoped-worker
+example handled and released both tenant resources before acknowledgment.
+
+The portable benchmark toolkit was also checked after installing PHPBench 1.7.1:
+configured discovery ran four subjects with six variants without errors or
+warnings, and the standalone memory entry point emitted six valid samples through
+10,200 completed scopes. Maximum-level analysis of `benchmarks` passed separately:
+
+```sh
+php vendor/bin/phpstan analyse --no-progress benchmarks
+```
+
+These short packaging checks are distinct from the original statistical workloads
+in the review. The dependency audit reported no known advisories in the updated
+development lock. Composer also reported abandoned `doctrine/annotations` 2.0.2,
+required by PHPBench 1.7.1; both packages are development dependencies and do not
+enter the ecosystem consumer's runtime graph through this package.
 
 ## Whole ecosystem check
 
