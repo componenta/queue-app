@@ -15,10 +15,11 @@
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
         "pestphp/pest": "^4.7",
+        "phpbench/phpbench": "^1.7",
         "phpstan/phpstan": "^2.3"
     },
     "autoload": {"psr-4": {"Componenta\\Queue\\App\\": "src/"}},
-    "autoload-dev": {"psr-4": {"Componenta\\Queue\\App\\Tests\\": "tests/"}},
+    "autoload-dev": {"psr-4": {"Componenta\\Queue\\App\\Tests\\": "tests/", "Componenta\\Queue\\App\\Benchmarks\\": "benchmarks/"}},
     "extra": {
         "branch-alias": {"dev-main": "1.0.x-dev"},
         "componenta": {"config-providers": ["Componenta\\Queue\\App\\ConfigProvider"]}
@@ -26,6 +27,8 @@
     "scripts": {
         "test": "@php vendor/bin/pest",
         "analyse": "@php vendor/bin/phpstan analyse --no-progress",
+        "bench": "@php vendor/bin/phpbench run --report=aggregate",
+        "bench:memory": "@php -d opcache.enable_cli=0 benchmarks/MemoryWorkload.php",
         "cs:check": "@php vendor/bin/php-cs-fixer fix --dry-run --diff",
         "cs:fix": "@php vendor/bin/php-cs-fixer fix",
         "check": ["@test", "@analyse", "@cs:check"]

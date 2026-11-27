@@ -134,6 +134,36 @@ Transport selection, receivers, retry policies, and worker supervision are ordin
 
 A `cqrs-queue` handler can be registered like any `MessageHandlerInterface`, with its explicit command registry and context allowlist. A `queue-console` command factory can resolve the configured scoped handler when it creates a `WorkerSession`. Keep receiver/transport creation inside that execution factory so command listing and help remain independent of queue I/O.
 
+## Performance workloads
+
+After the [development setup](DEVELOPMENT.md), run the standalone PHPBench
+workloads and the bounded memory probe:
+
+```sh
+composer bench -- --dump-file=queue-app-bench.xml
+composer bench:memory
+```
+
+`AppBootstrapBench` discovers 100 real handler classes and compares fresh source
+and prepared container creation with lookup in an already resolved `HandlerMap`.
+It uses five iterations of 50 bootstraps, or 10,000 map lookups. Classes are
+loaded during setup outside the timed region; this measures fresh application
+composition in a warm PHP process, not cold process startup.
+
+`MessageScopeBench` performs real DI creation, handling and cleanup with 0, 100
+and 1,000 additional borrowed service entries, using five iterations of 200
+messages. Alternating messages and contexts verify exact runtime identity; every
+call also checks a fresh resource and completed cleanup. Neither workload performs
+queue transport I/O or business work. PHPBench disables CLI OPcache in its supplied
+configuration, and timings depend on the machine and runtime configuration.
+
+`MemoryWorkload.php` runs only when invoked directly from the CLI. After 200
+warmup messages, it processes five blocks of 2,000 messages with 100 additional
+service entries. It calls `gc_collect_cycles()` before the baseline and after each
+block, and emits JSON with live, allocated and peak memory. Live-memory samples
+include the small retained result array. The probe checks the same identity and
+cleanup invariants; it sets no machine-dependent timing or memory thresholds.
+
 ## Verification
 
 Public-behavior tests cover routing admission, real DI lifetime isolation, cleanup ordering and combined failures, the worker's failure transition on cleanup errors, and actual App source/build/prepared/warm behavior. The preparation tests also exercise fresh discovery, invalidation, malformed maps, incomplete builds, and owned cleaning. They use the reviewed upstream source, not substitute App or DI implementations.

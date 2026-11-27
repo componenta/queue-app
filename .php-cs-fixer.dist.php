@@ -9,5 +9,6 @@ return (new PhpCsFixer\Config())
         __DIR__ . '/tests',
         __DIR__ . '/tools',
         __DIR__ . '/examples',
+        __DIR__ . '/benchmarks',
     ]))
     ->setCacheFile(__DIR__ . '/.php-cs-fixer.cache');
