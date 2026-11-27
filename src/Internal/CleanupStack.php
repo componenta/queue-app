@@ -36,6 +36,13 @@ final class CleanupStack
             } catch (Throwable $failure) {
                 $failures[] = $failure;
             }
+            try {
+                // Releasing closure captures can itself invoke a fallible destructor.
+                /** @throws Throwable */
+                unset($callback);
+            } catch (Throwable $failure) {
+                $failures[] = $failure;
+            }
         }
         return $failures;
     }

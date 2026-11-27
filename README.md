@@ -76,6 +76,8 @@ final class TenantResource
 
 Register cleanup immediately after successful acquisition, before resolving subsequent dependencies. Cleanup callbacks run in reverse registration order. Every callback runs even when another cleanup callback, handler construction, or handling fails. Cleanup finishes before a successful handler return can reach the worker's acknowledgement path.
 
+Each cleanup callback is released before the next callback runs. If releasing its captured objects invokes a destructor that throws, that error is collected alongside the other cleanup failures and does not skip the remaining callbacks.
+
 A cleanup failure throws `ScopeCleanupException`. Its `handlerFailure` preserves the original handling or construction error, and `cleanupFailures` retains every cleanup error in execution order. A handler-only failure is rethrown unchanged. Cleanup failure therefore prevents acknowledgement; retry policy still determines the worker's failure transition.
 
 Only resources whose cleanup is registered are released automatically. Objects explicitly supplied in the message definition's `SERVICES` are **borrowed** and may be shared intentionally; the package does not close or reset them. The application/root container is not copied into the message container. Use per-message factories for tenant or request state, and pass immutable or otherwise safely shared application services explicitly. A fresh container cannot undo external state changes made by application code.

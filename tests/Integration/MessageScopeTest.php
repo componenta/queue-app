@@ -160,6 +160,60 @@ it('cleans resources acquired before a later handler factory failure', function 
         ->and($released)->toBeTrue();
 });
 
+it('finishes registered cleanup and preserves handling failure when a captured resource destructor throws', function (): void {
+    $probe = new ScopeProbe();
+    $handlerFailure = new \DomainException('handler failed');
+    $destructorFailure = new \RuntimeException('captured resource destructor failed');
+    $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
+        'destructor.failure' => static function (ContainerValue $container) use ($probe, $handlerFailure, $destructorFailure): MessageHandlerInterface {
+            $cleanup = $container->get(MessageCleanupInterface::class, MessageCleanupInterface::class);
+            $cleanup->defer(static function () use ($probe): void {
+                $probe->events[] = 'release:older';
+            });
+            $resource = new class ($probe, $destructorFailure) {
+                public function __construct(private ScopeProbe $probe, private \Throwable $failure)
+                {
+                }
+
+                public function release(): void
+                {
+                    $this->probe->events[] = 'release:newer';
+                }
+
+                public function __destruct()
+                {
+                    $this->probe->events[] = 'destruct';
+                    throw $this->failure;
+                }
+            };
+            $cleanup->defer(static function () use ($resource): void {
+                $resource->release();
+            });
+            return new class ($handlerFailure) implements MessageHandlerInterface {
+                public function __construct(private \Throwable $failure)
+                {
+                }
+
+                public function handle(Message $message, ProcessingContext $context): void
+                {
+                    throw $this->failure;
+                }
+            };
+        },
+    ]]);
+    $caught = null;
+    try {
+        scoped($definitions, 'destructor.failure')->handle(message('destructor'), scopeContext());
+    } catch (\Throwable $failure) {
+        $caught = $failure;
+    }
+
+    expect($probe->events)->toBe(['release:newer', 'destruct', 'release:older'])
+        ->and($caught)->toBeInstanceOf(ScopeCleanupException::class)
+        ->and($caught->handlerFailure)->toBe($handlerFailure)
+        ->and($caught->cleanupFailures)->toBe([$destructorFailure]);
+});
+
 it('makes cleanup failure a failed worker step instead of acknowledgement', function (): void {
     $probe = new ScopeProbe();
     $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
