@@ -12,7 +12,7 @@
     {
         "repository": "componenta/queue-console",
         "path": "componenta-queue-console",
-        "commit": "c0156ead71d86c496ada552e4eaafe9a3483fd0a"
+        "commit": "b2c419cef2b7998b73064aae2426127536b1330b"
     },
     {
         "repository": "componenta/cqrs-queue",
