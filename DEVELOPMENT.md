@@ -8,8 +8,8 @@ Source baseline reviewed on 2026-11-27. The machine-readable authority is [tests
 
 | Package | Development version | Exact source |
 | --- | --- | --- |
-| `componenta/queue` | `1.0.x-dev` | [0d7a94259208cf620ff8f63f39c2398bd1170510](https://github.com/componenta/queue/commit/0d7a94259208cf620ff8f63f39c2398bd1170510) |
-| `componenta/app` | `6.0.x-dev` | [15fd1d5c561718f3c76a87b8952e430a08ede715](https://github.com/componenta/app/commit/15fd1d5c561718f3c76a87b8952e430a08ede715) |
+| `componenta/queue` | `1.0.x-dev` | [906f510688bbc7b1fabd2e4ef23c0f1130fe015b](https://github.com/componenta/queue/commit/906f510688bbc7b1fabd2e4ef23c0f1130fe015b) |
+| `componenta/app` | `6.0.x-dev` | [d2c1a5a0b41a343dcb408e165986203e1179e712](https://github.com/componenta/app/commit/d2c1a5a0b41a343dcb408e165986203e1179e712) |
 | `componenta/di` | `6.0.x-dev` | [e4f19ab9a9f6bd18da85fc52c8d478433a32baec](https://github.com/componenta/di/commit/e4f19ab9a9f6bd18da85fc52c8d478433a32baec) |
 | `componenta/config` | `4.0.x-dev` | [4685e71d86500a7b51f4a773bb3022dd787fba7f](https://github.com/componenta/config/commit/4685e71d86500a7b51f4a773bb3022dd787fba7f) |
 | `componenta/class-finder` | `2.2.x-dev` | [59cfaaa19b9c9c1abaf14464a007dbe9754162b4](https://github.com/componenta/class-finder/commit/59cfaaa19b9c9c1abaf14464a007dbe9754162b4) |
@@ -70,7 +70,7 @@ The prepared map is a trusted application build artifact, subject to App's file 
 
 The [separate ecosystem fixture](integration/ecosystem/README.md) installs all five
 queue packages and runs the real PostgreSQL / Console / App / CQRS composition.
-Its four scenarios and 68 assertions supplement the 24 package scenarios and 59
+Its four scenarios and 68 assertions supplement the 25 package scenarios and 63
 assertions. It includes source and prepared App startup, tenant isolation, cleanup
 before acknowledgment, cleanup failure with console redrive, and exact publication
 recovery. Its dependencies do not become queue-app runtime requirements.
