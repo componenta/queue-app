@@ -1,0 +1,57 @@
+[
+    {
+        "repository": "componenta/queue",
+        "path": "componenta-queue",
+        "commit": "0d7a94259208cf620ff8f63f39c2398bd1170510"
+    },
+    {
+        "repository": "componenta/queue-cycle",
+        "path": "componenta-queue-cycle",
+        "commit": "b2251099a9f7cbf925af35ea6788fbaf46315bab"
+    },
+    {
+        "repository": "componenta/queue-console",
+        "path": "componenta-queue-console",
+        "commit": "b7087f45b411dc383db83e5b044734f12eac48c7"
+    },
+    {
+        "repository": "componenta/cqrs-queue",
+        "path": "componenta-cqrs-queue",
+        "commit": "c102380c3a472f433bc301b175b86930d8ebf7eb"
+    },
+    {
+        "repository": "componenta/app",
+        "path": "queue-dependencies/app",
+        "commit": "15fd1d5c561718f3c76a87b8952e430a08ede715"
+    },
+    {
+        "repository": "componenta/cqrs",
+        "path": "queue-dependencies/cqrs",
+        "commit": "9d3da0fcb8a0d59d9639d2c5da2adb942dc7953f"
+    },
+    {
+        "repository": "componenta/di",
+        "path": "queue-dependencies/di",
+        "commit": "e4f19ab9a9f6bd18da85fc52c8d478433a32baec"
+    },
+    {
+        "repository": "componenta/config",
+        "path": "queue-dependencies/config",
+        "commit": "4685e71d86500a7b51f4a773bb3022dd787fba7f"
+    },
+    {
+        "repository": "componenta/identity",
+        "path": "queue-dependencies/identity",
+        "commit": "3feb94e0d64956ecdf7b22abed4a8bd9f597abeb"
+    },
+    {
+        "repository": "componenta/reflection",
+        "path": "queue-dependencies/reflection",
+        "commit": "f19a363e9e09a9d32f60c768f16e02fd8c93b631"
+    },
+    {
+        "repository": "componenta/validation",
+        "path": "queue-dependencies/validation",
+        "commit": "183f5481b8df327747fbab35e3088b5330aa3546"
+    }
+]

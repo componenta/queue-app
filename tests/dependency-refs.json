@@ -1,0 +1,9 @@
+{
+    "componenta/queue": {"directory": "../componenta-queue", "ref": "0d7a94259208cf620ff8f63f39c2398bd1170510", "version": "1.0.x-dev"},
+    "componenta/app": {"directory": "../queue-dependencies/app", "ref": "15fd1d5c561718f3c76a87b8952e430a08ede715", "version": "6.0.x-dev"},
+    "componenta/di": {"directory": "../queue-dependencies/di", "ref": "e4f19ab9a9f6bd18da85fc52c8d478433a32baec", "version": "6.0.x-dev"},
+    "componenta/config": {"directory": "../queue-dependencies/config", "ref": "4685e71d86500a7b51f4a773bb3022dd787fba7f", "version": "4.0.x-dev"},
+    "componenta/class-finder": {"directory": "../queue-dependencies/class-finder", "ref": "59cfaaa19b9c9c1abaf14464a007dbe9754162b4", "version": "2.2.x-dev"},
+    "componenta/reflection": {"directory": "../queue-dependencies/reflection", "ref": "f19a363e9e09a9d32f60c768f16e02fd8c93b631", "version": "3.0.x-dev"},
+    "componenta/validation": {"directory": "../queue-dependencies/validation", "ref": "183f5481b8df327747fbab35e3088b5330aa3546", "version": "3.2.x-dev"}
+}

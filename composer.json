@@ -1,0 +1,34 @@
+{
+    "name": "componenta/queue-app",
+    "description": "Componenta App configuration, prepared handler registration and message scopes for Queue.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.5.13",
+        "ext-json": "*",
+        "componenta/app": "^6.0",
+        "componenta/class-finder": "^2.2",
+        "componenta/config": "^4.0",
+        "componenta/di": "^6.0",
+        "componenta/queue": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "pestphp/pest": "^4.7",
+        "phpstan/phpstan": "^2.3"
+    },
+    "autoload": {"psr-4": {"Componenta\\Queue\\App\\": "src/"}},
+    "autoload-dev": {"psr-4": {"Componenta\\Queue\\App\\Tests\\": "tests/"}},
+    "extra": {
+        "branch-alias": {"dev-main": "1.0.x-dev"},
+        "componenta": {"config-providers": ["Componenta\\Queue\\App\\ConfigProvider"]}
+    },
+    "scripts": {
+        "test": "@php vendor/bin/pest",
+        "analyse": "@php vendor/bin/phpstan analyse --no-progress",
+        "cs:check": "@php vendor/bin/php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "@php vendor/bin/php-cs-fixer fix",
+        "check": ["@test", "@analyse", "@cs:check"]
+    },
+    "config": {"allow-plugins": {"pestphp/pest-plugin": true}, "sort-packages": true}
+}

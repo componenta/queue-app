@@ -1,0 +1,208 @@
+{
+    "name": "componenta-integration/queue-ecosystem",
+    "description": "Real PostgreSQL, Console, App and CQRS composition verification.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.5.13",
+        "componenta/queue-app": "^1.0@dev",
+        "componenta/queue": "^1.0@dev",
+        "componenta/queue-cycle": "^1.0@dev",
+        "componenta/queue-console": "^1.0@dev",
+        "componenta/cqrs-queue": "^1.0@dev",
+        "componenta/app": "^6.0@dev",
+        "componenta/cqrs": "^5.0@dev",
+        "componenta/di": "^6.0@dev",
+        "componenta/config": "^4.0@dev",
+        "componenta/identity": "^1.1@dev"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.7"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../..",
+            "only": [
+                "componenta/queue-app"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/queue-app": "1.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../componenta-queue",
+            "only": [
+                "componenta/queue"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/queue": "1.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../componenta-queue-cycle",
+            "only": [
+                "componenta/queue-cycle"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/queue-cycle": "1.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../componenta-queue-console",
+            "only": [
+                "componenta/queue-console"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/queue-console": "1.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../componenta-cqrs-queue",
+            "only": [
+                "componenta/cqrs-queue"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/cqrs-queue": "1.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/app",
+            "only": [
+                "componenta/app"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/app": "6.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/cqrs",
+            "only": [
+                "componenta/cqrs"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/cqrs": "5.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/di",
+            "only": [
+                "componenta/di"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/di": "6.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/config",
+            "only": [
+                "componenta/config"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/config": "4.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/identity",
+            "only": [
+                "componenta/identity"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/identity": "1.1.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/reflection",
+            "only": [
+                "componenta/reflection"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/reflection": "3.0.0"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/validation",
+            "only": [
+                "componenta/validation"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/validation": "3.2.0"
+                },
+                "reference": "config"
+            }
+        }
+    ],
+    "autoload-dev": {
+        "psr-4": {
+            "Componenta\\Queue\\Ecosystem\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/pest --colors=never"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
