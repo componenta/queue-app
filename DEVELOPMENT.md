@@ -8,7 +8,7 @@ Source baseline reviewed on 2026-11-27. The machine-readable authority is [tests
 
 | Package | Development version | Exact source |
 | --- | --- | --- |
-| `componenta/queue` | `1.0.x-dev` | [e4a63a1a967f62c56b38491e260e391622545356](https://github.com/componenta/queue/commit/e4a63a1a967f62c56b38491e260e391622545356) |
+| `componenta/queue` | `1.0.x-dev` | [e940a3c68aa31b890263b238af8758c8be522526](https://github.com/componenta/queue/commit/e940a3c68aa31b890263b238af8758c8be522526) |
 | `componenta/backoff` | `1.0.x-dev` | [45a4a9804fcc399e95cdacc97d1800214fb4a573](https://github.com/componenta/backoff/commit/45a4a9804fcc399e95cdacc97d1800214fb4a573) |
 | `componenta/app` | `6.0.x-dev` | [b37525bc27f8f91f451afa2fa21bc666d32cb1a9](https://github.com/componenta/app/commit/b37525bc27f8f91f451afa2fa21bc666d32cb1a9) |
 | `componenta/di` | `6.0.x-dev` | [e4f19ab9a9f6bd18da85fc52c8d478433a32baec](https://github.com/componenta/di/commit/e4f19ab9a9f6bd18da85fc52c8d478433a32baec) |
@@ -71,7 +71,7 @@ The prepared map is a trusted application build artifact, subject to App's file 
 
 ## Full review and benchmark validation
 
-The [five-package review](https://github.com/componenta/queue/blob/e4a63a1a967f62c56b38491e260e391622545356/docs/full-review.md)
+The [five-package review](https://github.com/componenta/queue/blob/e940a3c68aa31b890263b238af8758c8be522526/docs/full-review.md)
 records the architecture, stability, security boundaries and measured performance.
 The App suite was repeated with the exact dependencies above: **29 tests / 71
 assertions**, maximum-level PHPStan and PSR-12 checks passed. The real scoped-worker

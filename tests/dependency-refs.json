@@ -1,5 +1,5 @@
 {
-    "componenta/queue": {"directory": "../componenta-queue", "ref": "e4a63a1a967f62c56b38491e260e391622545356", "version": "1.0.x-dev"},
+    "componenta/queue": {"directory": "../componenta-queue", "ref": "e940a3c68aa31b890263b238af8758c8be522526", "version": "1.0.x-dev"},
     "componenta/backoff": {"directory": "../queue-dependencies/backoff", "ref": "45a4a9804fcc399e95cdacc97d1800214fb4a573", "version": "1.0.x-dev"},
     "componenta/app": {"directory": "../queue-dependencies/app", "ref": "b37525bc27f8f91f451afa2fa21bc666d32cb1a9", "version": "6.0.x-dev"},
     "componenta/di": {"directory": "../queue-dependencies/di", "ref": "e4f19ab9a9f6bd18da85fc52c8d478433a32baec", "version": "6.0.x-dev"},
