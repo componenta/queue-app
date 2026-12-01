@@ -41,9 +41,14 @@ jobs:
           tools: composer:v2
       - run: python3 prepare-dependencies.py
         working-directory: componenta-queue-app/integration/ecosystem
-      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer update --no-interaction --prefer-dist --no-progress
         working-directory: componenta-queue-app/integration/ecosystem
       - run: composer validate --strict
         working-directory: componenta-queue-app/integration/ecosystem
       - run: composer test
         working-directory: componenta-queue-app/integration/ecosystem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecosystem-composer-lock
+          path: componenta-queue-app/integration/ecosystem/composer.lock
+          if-no-files-found: error

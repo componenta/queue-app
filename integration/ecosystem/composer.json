@@ -14,7 +14,10 @@
         "componenta/cqrs": "^5.0@dev",
         "componenta/di": "^6.0@dev",
         "componenta/config": "^4.0@dev",
-        "componenta/identity": "^1.1@dev"
+        "componenta/identity": "^1.1@dev",
+        "componenta/backoff": "^1.0@dev",
+        "componenta/clock": "^2.0@dev",
+        "componenta/caster": "^1.0@dev"
     },
     "require-dev": {
         "pestphp/pest": "^4.7"
@@ -184,6 +187,48 @@
                 "symlink": true,
                 "versions": {
                     "componenta/validation": "3.2.0"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/backoff",
+            "only": [
+                "componenta/backoff"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/backoff": "1.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/clock",
+            "only": [
+                "componenta/clock"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/clock": "2.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/caster",
+            "only": [
+                "componenta/caster"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/caster": "1.0.x-dev"
                 },
                 "reference": "config"
             }
