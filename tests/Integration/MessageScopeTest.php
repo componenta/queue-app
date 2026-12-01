@@ -290,3 +290,48 @@ it('invalidates a retained cleanup registration capability after the message fin
     expect(fn () => $retained->defer(static function (): void {
     }))->toThrow(\LogicException::class);
 });
+
+it('prevents a cleanup registrar from escaping its scope through a detached serialization', function (): void {
+    $probe = new ScopeProbe();
+    $retained = null;
+    $errors = [];
+    $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
+        'copy.handler' => static function (ContainerValue $container) use ($probe, &$retained, &$errors): MessageHandlerInterface {
+            $retained = $container->get(MessageCleanupInterface::class, MessageCleanupInterface::class);
+            // The stack is deliberately empty here: a closure already on it would
+            // reject serialization incidentally, rather than enforce the lifetime.
+            $class = $retained::class;
+            $wire = sprintf('O:%d:"%s":0:{}', strlen($class), $class);
+            foreach ([fn () => serialize($retained), fn () => clone $retained, fn () => unserialize($wire)] as $copy) {
+                try {
+                    $copy();
+                } catch (\Throwable $error) {
+                    $errors[] = $error;
+                }
+            }
+            $retained->defer(static function () use ($probe): void {
+                $probe->events[] = 'cleanup';
+            });
+            return new class ($probe) implements MessageHandlerInterface {
+                public function __construct(private ScopeProbe $probe)
+                {
+                }
+
+                public function handle(Message $message, ProcessingContext $context): void
+                {
+                    $this->probe->events[] = 'handled';
+                }
+            };
+        },
+    ]]);
+    scoped($definitions, 'copy.handler')->handle(message('completed'), scopeContext());
+
+    expect($errors)->toHaveCount(3)
+        ->and($errors[0])->toBeInstanceOf(\LogicException::class)
+        ->and($errors[1])->toBeInstanceOf(\Error::class)
+        ->and($errors[2])->toBeInstanceOf(\LogicException::class)
+        ->and($probe->events)->toBe(['handled', 'cleanup'])
+        ->and(fn () => $retained->defer(static function (): void {
+        }))->toThrow(\LogicException::class)
+        ->and(fn () => serialize($retained))->toThrow(\LogicException::class);
+});
