@@ -22,7 +22,17 @@
     {
         "repository": "componenta/app",
         "path": "queue-dependencies/app",
-        "commit": "b37525bc27f8f91f451afa2fa21bc666d32cb1a9"
+        "commit": "0a77c0ce0e29d116ccb6a45033f95a2d1f496166"
+    },
+    {
+        "repository": "componenta/file-writer",
+        "path": "queue-dependencies/file-writer",
+        "commit": "958ba06fc88f83424a3ab5dab0c7f28387163255"
+    },
+    {
+        "repository": "componenta/resource-stream-writer",
+        "path": "queue-dependencies/resource-stream-writer",
+        "commit": "1d80b96c2a4f5a1c26d3697252c97e6ff0a3e19e"
     },
     {
         "repository": "componenta/cqrs",

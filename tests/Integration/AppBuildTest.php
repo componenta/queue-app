@@ -15,6 +15,7 @@ use Componenta\Config\Environment;
 use Componenta\Queue\App\ConfigKey;
 use Componenta\Queue\App\HandlerBinding;
 use Componenta\Queue\App\HandlerMap;
+use Componenta\Queue\App\HandlerMapFactory;
 use Componenta\Queue\App\Tests\Fixtures\FirstDiscoveredHandler;
 use Componenta\Queue\App\Tests\Fixtures\SecondDiscoveredHandler;
 use Componenta\Queue\App\Tests\Support\AppFixture;
@@ -96,6 +97,34 @@ it('invalidates prepared routes when explicit registration configuration changes
 
         expect($changed->get(HandlerMap::class, HandlerMap::class)->handlerFor(new MessageType('work', 1)))->toBe('new.handler')
             ->and($fixture->files())->toBe($before);
+    } finally {
+        $fixture->close();
+    }
+});
+
+it('rejects a required prepared handler map after the configured routes change', function (): void {
+    $fixture = new AppFixture([ConfigKey::HANDLERS => [new HandlerBinding('work', 1, 'old.handler')]]);
+    try {
+        ApplicationBuildRunner::build($fixture->paths, $fixture->definition(), $fixture->environment);
+        $store = new BuildStore(
+            $fixture->directory . '/var/cache/build',
+            'queue-test-release',
+            requiredArtifacts: [ConfigKey::HANDLERS_ARTIFACT],
+        );
+        $prepared = $store->load();
+        expect($prepared?->isRequired(ConfigKey::HANDLERS_ARTIFACT))->toBeTrue();
+
+        $factory = new HandlerMapFactory();
+        $unchanged = $fixture->runtime();
+        $unchanged->container->set(AppKey::PREPARED_BUILD, $prepared);
+        expect($factory($unchanged)->handlerFor(new MessageType('work', 1)))->toBe('old.handler');
+
+        $before = $fixture->files();
+        $changed = $fixture->runtime([ConfigKey::HANDLERS => [new HandlerBinding('work', 1, 'new.handler')]]);
+        $changed->container->set(AppKey::PREPARED_BUILD, $prepared);
+        expect(fn () => $factory($changed))
+            ->toThrow(\RuntimeException::class, 'Required build artifact "queue.handlers" has an incompatible queue handler map.');
+        expect($fixture->files())->toBe($before);
     } finally {
         $fixture->close();
     }

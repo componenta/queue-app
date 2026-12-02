@@ -10,6 +10,7 @@ use Componenta\Config\ContainerValue;
 use Componenta\Queue\App\Internal\MapPayload;
 use Componenta\Queue\App\Internal\Settings;
 use Componenta\Queue\App\Internal\SourceHandlers;
+use RuntimeException;
 
 final class HandlerMapFactory
 {
@@ -17,10 +18,16 @@ final class HandlerMapFactory
     {
         $settings = new Settings($container->config);
         if ($container->has(AppKey::PREPARED_BUILD)) {
-            $payload = $container->get(AppKey::PREPARED_BUILD, PreparedBuild::class)->read(ConfigKey::HANDLERS_ARTIFACT);
-            $map = MapPayload::decode($payload, $settings);
+            $prepared = $container->get(AppKey::PREPARED_BUILD, PreparedBuild::class);
+            $map = MapPayload::decode($prepared->read(ConfigKey::HANDLERS_ARTIFACT), $settings);
             if ($map !== null) {
                 return $map;
+            }
+            if ($prepared->isRequired(ConfigKey::HANDLERS_ARTIFACT)) {
+                throw new RuntimeException(sprintf(
+                    'Required build artifact "%s" has an incompatible queue handler map.',
+                    ConfigKey::HANDLERS_ARTIFACT,
+                ));
             }
         }
         return SourceHandlers::fromContainer($container, $settings)->map();

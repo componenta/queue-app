@@ -10,6 +10,9 @@ permissions:
 jobs:
   ecosystem:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: componenta-queue-app/integration/ecosystem
     services:
       postgres:
         image: postgres:17
@@ -26,6 +29,7 @@ jobs:
           --health-timeout 5s
           --health-retries 12
     env:
+      COMPOSER: composer.release.json
       QUEUE_TEST_DSN: 'pgsql:host=127.0.0.1;port=5432;dbname=queue_conformance;connect_timeout=5'
       QUEUE_TEST_USER: queue_test
       QUEUE_TEST_PASSWORD: queue_test
@@ -39,16 +43,14 @@ jobs:
           extensions: json, pdo_pgsql, pcntl, mbstring, dom, xml, xmlwriter
           coverage: none
           tools: composer:v2
-      - run: python3 prepare-dependencies.py
-        working-directory: componenta-queue-app/integration/ecosystem
+      - run: python3 prepare-dependencies.py --releases
       - run: composer update --no-interaction --prefer-dist --no-progress
-        working-directory: componenta-queue-app/integration/ecosystem
       - run: composer validate --strict
-        working-directory: componenta-queue-app/integration/ecosystem
+      - run: composer audit --locked
+      - run: composer check-platform-reqs
       - run: composer test
-        working-directory: componenta-queue-app/integration/ecosystem
       - uses: actions/upload-artifact@v4
         with:
           name: ecosystem-composer-lock
-          path: componenta-queue-app/integration/ecosystem/composer.lock
+          path: componenta-queue-app/integration/ecosystem/composer.release.lock
           if-no-files-found: error

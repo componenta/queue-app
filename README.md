@@ -126,7 +126,7 @@ Warm registration validates the artifact and uses it without traversing source. 
 
 App owns publication, atomicity, and cleaning. A failed later builder leaves the prior generation selected. `clean()` unpublishes App's current pointer; existing prepared readers retain their generation and unrelated files are untouched. Generation retention and offline removal remain App/deployment responsibilities.
 
-**Required-artifact policy boundary:** App's `requiredArtifacts` checks still reject missing, unreadable, and schema-incompatible required files. The reviewed App API does not expose the requirement policy to module payload validators. Consequently, queue-specific payload or registration-fingerprint rejection currently uses source fallback even when App has accepted the file as required. Do not treat `requiredArtifacts: ['queue.handlers']` as a guarantee that semantic queue-map fallback is disabled.
+When `queue.handlers` is required, App validates the file and schema, then Queue App validates the handler map and registration fingerprint. A required map that is incompatible with the current configuration raises a runtime error during resolution.
 
 ## Compose other queue packages
 

@@ -10,6 +10,10 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dependencies: [lowest, latest]
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -18,8 +22,13 @@ jobs:
           extensions: json, mbstring, dom, xml, xmlwriter
           coverage: none
           tools: composer:v2
-      - run: php tools/prepare-dev.php
       - run: composer validate --strict
-      - run: COMPOSER=composer.dev.json composer update --no-interaction --prefer-dist --no-progress
+      - if: matrix.dependencies == 'lowest'
+        run: composer update --no-interaction --prefer-dist --no-progress --prefer-lowest --prefer-stable
+      - if: matrix.dependencies == 'latest'
+        run: composer update --no-interaction --prefer-dist --no-progress
+      - run: composer audit --locked --no-dev
+      - run: composer audit --locked --abandoned=report
+      - run: composer check-platform-reqs
       - run: composer check
       - run: php examples/scoped-worker.php

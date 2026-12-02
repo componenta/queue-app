@@ -11,6 +11,8 @@
         "componenta/queue-console": "^1.0@dev",
         "componenta/cqrs-queue": "^1.0@dev",
         "componenta/app": "^6.0@dev",
+        "componenta/file-writer": "^1.0@dev",
+        "componenta/resource-stream-writer": "^1.0@dev",
         "componenta/cqrs": "^5.0@dev",
         "componenta/di": "^6.0@dev",
         "componenta/config": "^4.0@dev",
@@ -103,6 +105,34 @@
                 "symlink": true,
                 "versions": {
                     "componenta/app": "6.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/file-writer",
+            "only": [
+                "componenta/file-writer"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/file-writer": "1.0.x-dev"
+                },
+                "reference": "config"
+            }
+        },
+        {
+            "type": "path",
+            "url": "../../../queue-dependencies/resource-stream-writer",
+            "only": [
+                "componenta/resource-stream-writer"
+            ],
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "componenta/resource-stream-writer": "1.0.x-dev"
                 },
                 "reference": "config"
             }

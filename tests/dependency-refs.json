@@ -1,10 +1,12 @@
 {
     "componenta/queue": {"directory": "../componenta-queue", "ref": "e940a3c68aa31b890263b238af8758c8be522526", "version": "1.0.x-dev"},
     "componenta/backoff": {"directory": "../queue-dependencies/backoff", "ref": "45a4a9804fcc399e95cdacc97d1800214fb4a573", "version": "1.0.x-dev"},
-    "componenta/app": {"directory": "../queue-dependencies/app", "ref": "b37525bc27f8f91f451afa2fa21bc666d32cb1a9", "version": "6.0.x-dev"},
+    "componenta/app": {"directory": "../queue-dependencies/app", "ref": "0a77c0ce0e29d116ccb6a45033f95a2d1f496166", "version": "6.0.x-dev"},
     "componenta/di": {"directory": "../queue-dependencies/di", "ref": "e4f19ab9a9f6bd18da85fc52c8d478433a32baec", "version": "6.0.x-dev"},
     "componenta/config": {"directory": "../queue-dependencies/config", "ref": "4685e71d86500a7b51f4a773bb3022dd787fba7f", "version": "4.0.x-dev"},
     "componenta/class-finder": {"directory": "../queue-dependencies/class-finder", "ref": "59cfaaa19b9c9c1abaf14464a007dbe9754162b4", "version": "2.2.x-dev"},
     "componenta/reflection": {"directory": "../queue-dependencies/reflection", "ref": "f19a363e9e09a9d32f60c768f16e02fd8c93b631", "version": "3.0.x-dev"},
-    "componenta/validation": {"directory": "../queue-dependencies/validation", "ref": "183f5481b8df327747fbab35e3088b5330aa3546", "version": "3.2.x-dev"}
+    "componenta/validation": {"directory": "../queue-dependencies/validation", "ref": "183f5481b8df327747fbab35e3088b5330aa3546", "version": "3.2.x-dev"},
+    "componenta/file-writer": {"directory": "../queue-dependencies/file-writer", "ref": "958ba06fc88f83424a3ab5dab0c7f28387163255", "version": "1.0.x-dev"},
+    "componenta/resource-stream-writer": {"directory": "../queue-dependencies/resource-stream-writer", "ref": "1d80b96c2a4f5a1c26d3697252c97e6ff0a3e19e", "version": "1.0.x-dev"}
 }

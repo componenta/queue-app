@@ -1,23 +1,23 @@
 # Reproducible development verification
 
-The production Composer constraints describe the intended release compatibility. The verification fixture explicitly opts into the reviewed development graph. No stable tags are fabricated and no upstream source is modified.
+CI checks the lowest and latest stable dependencies accepted by the production manifest. The optional source fixture below selects reviewed revisions for testing before their releases. Upstream checkouts remain pinned to their original commits.
 
 ## Reviewed sources
 
-Source baseline reviewed on 2026-11-27. The machine-readable authority is [tests/dependency-refs.json](tests/dependency-refs.json).
+The exact development references are recorded in [tests/dependency-refs.json](tests/dependency-refs.json).
 
 | Package | Development version | Exact source |
 | --- | --- | --- |
 | `componenta/queue` | `1.0.x-dev` | [e940a3c68aa31b890263b238af8758c8be522526](https://github.com/componenta/queue/commit/e940a3c68aa31b890263b238af8758c8be522526) |
 | `componenta/backoff` | `1.0.x-dev` | [45a4a9804fcc399e95cdacc97d1800214fb4a573](https://github.com/componenta/backoff/commit/45a4a9804fcc399e95cdacc97d1800214fb4a573) |
-| `componenta/app` | `6.0.x-dev` | [b37525bc27f8f91f451afa2fa21bc666d32cb1a9](https://github.com/componenta/app/commit/b37525bc27f8f91f451afa2fa21bc666d32cb1a9) |
+| `componenta/app` | `6.0.x-dev` | [0a77c0ce0e29d116ccb6a45033f95a2d1f496166](https://github.com/componenta/app/commit/0a77c0ce0e29d116ccb6a45033f95a2d1f496166) |
 | `componenta/di` | `6.0.x-dev` | [e4f19ab9a9f6bd18da85fc52c8d478433a32baec](https://github.com/componenta/di/commit/e4f19ab9a9f6bd18da85fc52c8d478433a32baec) |
 | `componenta/config` | `4.0.x-dev` | [4685e71d86500a7b51f4a773bb3022dd787fba7f](https://github.com/componenta/config/commit/4685e71d86500a7b51f4a773bb3022dd787fba7f) |
 | `componenta/class-finder` | `2.2.x-dev` | [59cfaaa19b9c9c1abaf14464a007dbe9754162b4](https://github.com/componenta/class-finder/commit/59cfaaa19b9c9c1abaf14464a007dbe9754162b4) |
 | `componenta/reflection` | `3.0.x-dev` | [f19a363e9e09a9d32f60c768f16e02fd8c93b631](https://github.com/componenta/reflection/commit/f19a363e9e09a9d32f60c768f16e02fd8c93b631) |
 | `componenta/validation` | `3.2.x-dev` | [183f5481b8df327747fbab35e3088b5330aa3546](https://github.com/componenta/validation/commit/183f5481b8df327747fbab35e3088b5330aa3546) |
 
-App's reviewed ref belongs to `refactor/unified-application-build-2026-11-27`. The reviewed DI ref belongs to `fix/callback-dependency-baseline-2026-11-26`. These names explain the API baseline; immutable commits select what is tested. In particular, current App 5 source cannot substitute for the selected App 6 build contracts.
+The App 6 revision includes `PreparedBuild::isRequired()`. The optional source setup also pins the [File Writer](https://github.com/componenta/file-writer/commit/958ba06fc88f83424a3ab5dab0c7f28387163255) and [Resource Stream Writer](https://github.com/componenta/resource-stream-writer/commit/1d80b96c2a4f5a1c26d3697252c97e6ff0a3e19e) revisions used by App to publish builds.
 
 ## Commands
 
@@ -33,7 +33,7 @@ php examples/scoped-worker.php
 
 `prepare-dev.php` checks out absent dependencies into the sibling directories specified in the fixture, validates their exact commits and self-declared development aliases, and generates `composer.dev.json` from the production manifest. An existing checkout at another commit or with tracked changes is rejected; the script never resets someone's work. Select the reviewed commit explicitly in a disposable checkout before rerunning.
 
-Development path repositories affect this root fixture only. They preserve the upstream declared `*.x-dev` compatibility identities. Only the eight pinned packages receive explicit `@dev` allowances; the fixture keeps stable minimum stability for other dependencies. Remaining dependencies use Composer's normal resolver with stable versions preferred. Lock files are local artifacts; the pinned Componenta sources are explicit in version control.
+Development path repositories affect this root fixture only. They preserve the upstream `*.x-dev` aliases. The fixture accepts development versions of the pinned packages and resolves other dependencies using stable releases. Lock files are local artifacts. The exact Componenta source references are versioned with the fixture.
 
 `composer check` runs Pest, PHPStan at maximum level with no ignored errors or baseline, and the PSR-12 style check. `composer cs:fix` formats only this package's `src`, `tests`, `tools`, `examples`, and `benchmarks`. The independent `integration/ecosystem` fixture has its own dependency graph and verification; the package formatter does not descend into it or its vendor directory.
 
@@ -67,7 +67,7 @@ The package tests use actual App `ConfigFactory`, `ApplicationBuildRunner`, `Bui
 
 Assertions about worker outcomes are performed outside handlers, so the worker cannot swallow assertion failures as ordinary business exceptions. Test doubles record effects or make unintended discovery/service creation fail; they do not replace the framework integration under test.
 
-The prepared map is a trusted application build artifact, subject to App's file validation. It is not a security boundary against application code that can rewrite deployment artifacts or execute arbitrary DI factories. The required-artifact semantic fallback limitation is documented in both READMEs.
+The prepared map is a trusted application build artifact subject to App's file validation. An optional map with incompatible contents or outdated handler registrations falls back to the current source configuration. An incompatible required map aborts startup and the deployment must be rebuilt before resuming prepared startup.
 
 ## Full review and benchmark validation
 

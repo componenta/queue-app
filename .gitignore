@@ -6,3 +6,5 @@
 /composer.lock
 /composer.dev.lock
 /composer.dev.json
+/integration/ecosystem/composer.release.json
+/integration/ecosystem/composer.release.lock

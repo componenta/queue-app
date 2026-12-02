@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prepare pinned checkouts next to queue-app; never replace existing work."""
 
+import argparse
 import json
 import pathlib
 import re
@@ -8,6 +9,20 @@ import subprocess
 
 
 root = pathlib.Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--releases', action='store_true', help='Use released dependencies and the current Queue App checkout.')
+if parser.parse_args().releases:
+    manifest = json.loads((root / 'composer.json').read_text(encoding='utf-8'))
+    package = 'componenta/queue-app'
+    checkout = next(repository for repository in manifest['repositories'] if repository['only'] == [package])
+    checkout['options']['versions'][package] = '1.0.0'
+    manifest['repositories'] = [checkout]
+    manifest['require'] = {
+        name: constraint.removesuffix('@dev') for name, constraint in manifest['require'].items()
+    }
+    (root / 'composer.release.json').write_text(json.dumps(manifest, indent=4) + '\n', encoding='utf-8')
+    raise SystemExit(0)
+
 workspace = root.parents[2]
 dependencies = json.loads((root / 'dependencies.json').read_text())
 
