@@ -44,6 +44,10 @@ jobs:
           coverage: none
           tools: composer:v2
       - run: python3 prepare-dependencies.py --releases
+      - uses: componenta/skeleton/.github/actions/source-packages@2a2a36d876f9ab1857c748f225901165f48e9fde
+        with:
+          packages: config
+          manifest: componenta-queue-app/integration/ecosystem/composer.release.json
       - run: composer update --no-interaction --prefer-dist --no-progress
       - run: composer validate --strict
       - run: composer audit --locked
