@@ -102,14 +102,14 @@ final class EcosystemFixture
         )]);
         $messageDefinitions = new DependencyDefinitions([DependencyKey::FACTORIES => [
             'queue.business.handler' => function (ContainerValue $scope): MessageHandlerInterface {
-                $message = $scope->get(Message::class, Message::class);
+                $message = $scope->service(Message::class);
                 $tenant = $message->headers->values['cqrs-context-tenant'];
                 $resource = new \stdClass();
                 $resource->tenant = $tenant;
                 $resource->closed = false;
                 $this->resources[] = $resource;
                 $this->events[] = 'open:' . $tenant;
-                $scope->get(MessageCleanupInterface::class, MessageCleanupInterface::class)->defer(function () use ($resource, $message, $tenant): void {
+                $scope->service(MessageCleanupInterface::class)->defer(function () use ($resource, $message, $tenant): void {
                     $this->cleanupStates[] = $this->ledger($message->id)['state'];
                     $resource->closed = true;
                     $this->events[] = 'cleanup:' . $tenant;
@@ -145,8 +145,8 @@ final class EcosystemFixture
         }
         $composition = ConfigFactory::create($paths, $definition, $environment);
         $this->container = (new ContainerFactory())->create($composition->composition->config, $composition->composition->dependencies);
-        $this->codec = $this->container->get(MessageCodecInterface::class, MessageCodecInterface::class);
-        $this->handler = $this->container->get(MessageHandlerInterface::class, MessageHandlerInterface::class);
+        $this->codec = $this->container->service(MessageCodecInterface::class);
+        $this->handler = $this->container->service(MessageHandlerInterface::class);
         $this->queue = new PostgresQueue($database, new QueueConfig('business', 10000, 5, 60000, 60000, 2000, 10, 10), $this->codec);
     }
 

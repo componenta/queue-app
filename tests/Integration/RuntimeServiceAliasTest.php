@@ -88,7 +88,7 @@ it('allows an ordinary user service alias without autoloading unresolved service
         ConfigKey::SERVICES => [$alias => $borrowed, $unloadedId => $borrowed],
         ConfigKey::FACTORIES => [
             'alias.handler' => static function (ContainerValue $container) use ($alias, $unloadedId, &$observed): MessageHandlerInterface {
-                $observed = [$container->get($alias), $container->get($unloadedId), $container->get(Message::class, Message::class)];
+                $observed = [$container->get($alias), $container->get($unloadedId), $container->service(Message::class)];
                 return new CallbackHandler(static function (): void {
                 });
             },

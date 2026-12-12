@@ -59,7 +59,7 @@ $definition = new ConfigDefinition([
 ]);
 $composed = ConfigFactory::create(new PathResolver(dirname(__DIR__)), $definition, new Environment([]), source: true);
 $container = (new ContainerFactory())->create($composed->config, $composed->dependencies);
-$codec = $container->get(MessageCodecInterface::class, MessageCodecInterface::class);
+$codec = $container->service(MessageCodecInterface::class);
 $clock = new class () implements ClockInterface {
     public function now(): DateTimeImmutable
     {
@@ -68,7 +68,7 @@ $clock = new class () implements ClockInterface {
 };
 $queue = new InMemoryQueue('examples', $codec, $clock, 5000, 3);
 $receiver = $queue->receiver();
-$worker = new Worker($receiver, $codec, $container->get(MessageHandlerInterface::class, MessageHandlerInterface::class), new NoRetryPolicy());
+$worker = new Worker($receiver, $codec, $container->service(MessageHandlerInterface::class), new NoRetryPolicy());
 try {
     foreach (['alpha', 'beta'] as $tenant) {
         $queue->publisher()->publish(new Message('example-' . $tenant, new MessageType('example.work', 1), '', new Headers(['tenant' => $tenant])));

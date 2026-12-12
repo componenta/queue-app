@@ -113,7 +113,7 @@ it('runs every registered cleanup in reverse acquisition order and preserves all
     $secondCleanupFailure = new \RuntimeException('second cleanup failed');
     $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
         'failing.handler' => static function (ContainerValue $container) use ($probe, $handlerFailure, $firstCleanupFailure, $secondCleanupFailure): MessageHandlerInterface {
-            $cleanup = $container->get(MessageCleanupInterface::class, MessageCleanupInterface::class);
+            $cleanup = $container->service(MessageCleanupInterface::class);
             $cleanup->defer(static function () use ($probe, $firstCleanupFailure): never {
                 $probe->events[] = 'first';
                 throw $firstCleanupFailure;
@@ -148,7 +148,7 @@ it('cleans resources acquired before a later handler factory failure', function 
     $released = false;
     $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
         'broken.factory' => static function (ContainerValue $container) use (&$released): never {
-            $container->get(MessageCleanupInterface::class, MessageCleanupInterface::class)
+            $container->service(MessageCleanupInterface::class)
                 ->defer(static function () use (&$released): void {
                     $released = true;
                 });
@@ -166,7 +166,7 @@ it('finishes registered cleanup and preserves handling failure when a captured r
     $destructorFailure = new \RuntimeException('captured resource destructor failed');
     $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
         'destructor.failure' => static function (ContainerValue $container) use ($probe, $handlerFailure, $destructorFailure): MessageHandlerInterface {
-            $cleanup = $container->get(MessageCleanupInterface::class, MessageCleanupInterface::class);
+            $cleanup = $container->service(MessageCleanupInterface::class);
             $cleanup->defer(static function () use ($probe): void {
                 $probe->events[] = 'release:older';
             });
@@ -218,7 +218,7 @@ it('makes cleanup failure a failed worker step instead of acknowledgement', func
     $probe = new ScopeProbe();
     $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
         'cleanup.failure' => static function (ContainerValue $container) use ($probe): MessageHandlerInterface {
-            $container->get(MessageCleanupInterface::class, MessageCleanupInterface::class)
+            $container->service(MessageCleanupInterface::class)
                 ->defer(static function () use ($probe): never {
                     $probe->events[] = 'cleanup';
                     throw new \RuntimeException('release failed');
@@ -260,7 +260,7 @@ it('rejects dependency routes that retarget or decorate fixed message runtime se
             return message('forged');
         }]],
         ConfigKey::FACTORIES => ['probe.handler' => static function (ContainerValue $container): MessageHandlerInterface {
-            $container->get(Message::class, Message::class);
+            $container->service(Message::class);
             return new class () implements MessageHandlerInterface {
                 public function handle(Message $message, ProcessingContext $context): void
                 {
@@ -277,7 +277,7 @@ it('invalidates a retained cleanup registration capability after the message fin
     $retained = null;
     $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
         'probe.handler' => static function (ContainerValue $container) use (&$retained): MessageHandlerInterface {
-            $retained = $container->get(MessageCleanupInterface::class, MessageCleanupInterface::class);
+            $retained = $container->service(MessageCleanupInterface::class);
             return new class () implements MessageHandlerInterface {
                 public function handle(Message $message, ProcessingContext $context): void
                 {
@@ -297,7 +297,7 @@ it('prevents a cleanup registrar from escaping its scope through a detached seri
     $errors = [];
     $definitions = new DependencyDefinitions([ConfigKey::FACTORIES => [
         'copy.handler' => static function (ContainerValue $container) use ($probe, &$retained, &$errors): MessageHandlerInterface {
-            $retained = $container->get(MessageCleanupInterface::class, MessageCleanupInterface::class);
+            $retained = $container->service(MessageCleanupInterface::class);
             // The stack is deliberately empty here: a closure already on it would
             // reject serialization incidentally, rather than enforce the lifetime.
             $class = $retained::class;

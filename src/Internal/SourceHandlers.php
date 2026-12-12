@@ -26,7 +26,7 @@ final readonly class SourceHandlers
         if ($settings->discover && !$container->has(AppKey::DISCOVERY_SOURCE)) {
             throw new InvalidArgumentException('Queue handler discovery requires an App discovery definition.');
         }
-        return new self($settings, $settings->discover ? $container->get(AppKey::DISCOVERY_SOURCE, ClassIteratorInterface::class) : null);
+        return new self($settings, $settings->discover ? $container->service(AppKey::DISCOVERY_SOURCE, ClassIteratorInterface::class) : null);
     }
 
     public function map(): HandlerMap

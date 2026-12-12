@@ -18,7 +18,7 @@ final class HandlerMapFactory
     {
         $settings = new Settings($container->config);
         if ($container->has(AppKey::PREPARED_BUILD)) {
-            $prepared = $container->get(AppKey::PREPARED_BUILD, PreparedBuild::class);
+            $prepared = $container->service(AppKey::PREPARED_BUILD, PreparedBuild::class);
             $map = MapPayload::decode($prepared->read(ConfigKey::HANDLERS_ARTIFACT), $settings);
             if ($map !== null) {
                 return $map;

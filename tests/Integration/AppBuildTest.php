@@ -47,7 +47,7 @@ it('keeps explicit source prepared and warm routes identical without runtime dis
         ]],
     ]);
     try {
-        $source = $fixture->runtime()->get(HandlerMap::class, HandlerMap::class);
+        $source = $fixture->runtime()->service(HandlerMap::class);
         $prepared = ApplicationBuildRunner::build($fixture->paths, $fixture->definition(), $fixture->environment);
         $warm = $fixture->runtime();
         $warm->container->set(AppKey::DISCOVERY_SOURCE, new ClassIterator((static function (): \Generator {
@@ -57,7 +57,7 @@ it('keeps explicit source prepared and warm routes identical without runtime dis
         $before = $fixture->files();
 
         expect($source->handlerFor(new MessageType('explicit.work', 1)))->toBe('unresolved.handler')
-            ->and($warm->get(HandlerMap::class, HandlerMap::class)->handlerFor(new MessageType('explicit.work', 1)))->toBe('unresolved.handler')
+            ->and($warm->service(HandlerMap::class)->handlerFor(new MessageType('explicit.work', 1)))->toBe('unresolved.handler')
             ->and($warm->get(MessageHandlerInterface::class))->toBeInstanceOf(MessageHandlerInterface::class)
             ->and($prepared->read(ConfigKey::HANDLERS_ARTIFACT))->not->toBeNull()
             ->and($calls)->toBe(0)
@@ -71,12 +71,12 @@ it('builds newly discovered handlers from fresh DISCOVERY_SOURCE while warm regi
     $fixture = new AppFixture(discovery: true);
     $fixture->discover('FirstDiscoveredHandler.php');
     try {
-        $source = $fixture->runtime()->get(HandlerMap::class, HandlerMap::class);
+        $source = $fixture->runtime()->service(HandlerMap::class);
         $first = ApplicationBuildRunner::build($fixture->paths, $fixture->definition(), $fixture->environment);
-        $warm = $fixture->runtime()->get(HandlerMap::class, HandlerMap::class);
+        $warm = $fixture->runtime()->service(HandlerMap::class);
         $fixture->discover('SecondDiscoveredHandler.php');
         $next = ApplicationBuildRunner::build($fixture->paths, $fixture->definition(), $fixture->environment);
-        $rebuilt = $fixture->runtime()->get(HandlerMap::class, HandlerMap::class);
+        $rebuilt = $fixture->runtime()->service(HandlerMap::class);
 
         expect($source->bindings)->toEqual($warm->bindings)
             ->and($warm->bindings)->toHaveCount(1)
@@ -95,7 +95,7 @@ it('invalidates prepared routes when explicit registration configuration changes
         $before = $fixture->files();
         $changed = $fixture->runtime([ConfigKey::HANDLERS => [new HandlerBinding('work', 1, 'new.handler')]]);
 
-        expect($changed->get(HandlerMap::class, HandlerMap::class)->handlerFor(new MessageType('work', 1)))->toBe('new.handler')
+        expect($changed->service(HandlerMap::class)->handlerFor(new MessageType('work', 1)))->toBe('new.handler')
             ->and($fixture->files())->toBe($before);
     } finally {
         $fixture->close();
@@ -142,7 +142,7 @@ it('rejects a structurally valid artifact that drops or substitutes explicit bin
         $store->publish($broken);
         $before = $fixture->files();
 
-        expect($fixture->runtime()->get(HandlerMap::class, HandlerMap::class)->handlerFor(new MessageType('explicit.work', 1)))->toBe('trusted.handler')
+        expect($fixture->runtime()->service(HandlerMap::class)->handlerFor(new MessageType('explicit.work', 1)))->toBe('trusted.handler')
             ->and($fixture->files())->toBe($before);
     } finally {
         $fixture->close();
@@ -161,7 +161,7 @@ it('falls back to fresh source for malformed optional handler artifacts without 
         $store->publish($broken);
         $fixture->discover('SecondDiscoveredHandler.php');
         $before = $fixture->files();
-        $map = $fixture->runtime()->get(HandlerMap::class, HandlerMap::class);
+        $map = $fixture->runtime()->service(HandlerMap::class);
 
         expect($map->handlerFor(new MessageType('discovered.second', 2)))->toBe(SecondDiscoveredHandler::class)
             ->and($fixture->files())->toBe($before);
@@ -180,8 +180,8 @@ it('obeys source override and deployment identity without runtime cache writes',
         $sourceOverride = $fixture->runtime(environment: new Environment(['APP_BUILD_ID' => 'queue-test-release', 'APP_DISCOVERY_SOURCE' => '1']));
         $newDeployment = $fixture->runtime(environment: new Environment(['APP_BUILD_ID' => 'next-release']));
 
-        expect($sourceOverride->get(HandlerMap::class, HandlerMap::class)->bindings)->toHaveCount(2)
-            ->and($newDeployment->get(HandlerMap::class, HandlerMap::class)->bindings)->toHaveCount(2)
+        expect($sourceOverride->service(HandlerMap::class)->bindings)->toHaveCount(2)
+            ->and($newDeployment->service(HandlerMap::class)->bindings)->toHaveCount(2)
             ->and($fixture->files())->toBe($before);
     } finally {
         $fixture->close();

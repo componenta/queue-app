@@ -109,7 +109,7 @@ final class AppBootstrapBench
     private function runtimeMap(bool $source): HandlerMap
     {
         $composed = ConfigFactory::create($this->paths, $this->definition, $this->environment, source: $source);
-        return (new ContainerFactory())->create($composed->config, $composed->dependencies)->get(HandlerMap::class, HandlerMap::class);
+        return (new ContainerFactory())->create($composed->config, $composed->dependencies)->service(HandlerMap::class);
     }
 
     private function check(HandlerMap $map): void

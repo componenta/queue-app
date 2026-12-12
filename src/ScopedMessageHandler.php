@@ -49,7 +49,7 @@ final readonly class ScopedMessageHandler implements MessageHandlerInterface
                 MessageCleanupInterface::class => new CleanupRegistration($cleanup),
             ]);
             $scope = (new ContainerFactory())->create($this->config, new DependencyDefinitions($definitions));
-            $scope->get($handlerId, MessageHandlerInterface::class)->handle($message, $context);
+            $scope->service($handlerId, MessageHandlerInterface::class)->handle($message, $context);
         } catch (Throwable $failure) {
             $handlerFailure = $failure;
         }

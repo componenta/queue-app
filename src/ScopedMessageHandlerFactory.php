@@ -16,6 +16,6 @@ final class ScopedMessageHandlerFactory
         if (!$dependencies instanceof DependencyDefinitions) {
             throw new InvalidArgumentException('Queue message dependencies must be a DependencyDefinitions value.');
         }
-        return new ScopedMessageHandler($container->get(HandlerMap::class, HandlerMap::class), $container->config, $dependencies);
+        return new ScopedMessageHandler($container->service(HandlerMap::class), $container->config, $dependencies);
     }
 }
