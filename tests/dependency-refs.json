@@ -28,7 +28,7 @@
     "componenta/phone": {"directory": "../queue-dependencies/phone", "ref": "6b7e5550a998479007a99436031205c106d3d08d", "version": "2.0.1"},
     "componenta/queue": {"directory": "../componenta-queue", "ref": "242c87c8993720a1d3e817a6d3dcb0b66682a94b", "version": "1.1.0"},
     "componenta/redis": {"directory": "../queue-dependencies/redis", "ref": "63d6370e2bcdf9c7562dfbcdf1564c0fadbd05a9", "version": "1.0.0"},
-    "componenta/reflection": {"directory": "../queue-dependencies/reflection", "ref": "542c9e5f8c41fa0a145e1a2f4310190d83bc825b", "version": "3.1.2"},
+    "componenta/reflection": {"directory": "../queue-dependencies/reflection", "ref": "bc08244209eb82f9467787f33ad19c16a07ff233", "version": "3.1.2"},
     "componenta/resource-stream-reader": {"directory": "../queue-dependencies/resource-stream-reader", "ref": "80823471e8feb48c636d23be3d961875a2057788", "version": "2.0.0"},
     "componenta/resource-stream-writer": {"directory": "../queue-dependencies/resource-stream-writer", "ref": "6137e5e0c98a2ce697940240c53b2064a630e421", "version": "1.1.0"},
     "componenta/scope": {"directory": "../queue-dependencies/scope", "ref": "09a112689f5c7502a50895d620526e778c393130", "version": "1.0.1"},
