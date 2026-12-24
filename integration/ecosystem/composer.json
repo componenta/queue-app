@@ -56,7 +56,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "componenta/queue-cycle": "1.1.0"
+                    "componenta/queue-cycle": "1.1.1"
                 },
                 "reference": "config"
             }

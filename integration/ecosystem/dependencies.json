@@ -2,5 +2,5 @@
     "componenta/cqrs": {"directory": "../queue-dependencies/cqrs", "ref": "d39f66156b3ff8721a37a4f2275c0d9626a0f023", "version": "5.0.1"},
     "componenta/cqrs-queue": {"directory": "../componenta-cqrs-queue", "ref": "5b34176b9988831531f6941074cc78410b1d7824", "version": "1.1.0"},
     "componenta/queue-console": {"directory": "../componenta-queue-console", "ref": "eee4b52dc329538c773b525abec693baba4c5a52", "version": "1.1.0"},
-    "componenta/queue-cycle": {"directory": "../componenta-queue-cycle", "ref": "049b3849299a6882a74339861471f38c7349713d", "version": "1.1.0"}
+    "componenta/queue-cycle": {"directory": "../componenta-queue-cycle", "ref": "55a6c339804bf685720a5a27c6603703e36b827e", "version": "1.1.1"}
 }
