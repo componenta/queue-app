@@ -22,7 +22,7 @@
     "componenta/iterator": {"directory": "../queue-dependencies/iterator", "ref": "761f84dd5c425c565ce3bb13edfb0ea4eaf37115", "version": "3.0.0"},
     "componenta/mime-type": {"directory": "../queue-dependencies/mime-type", "ref": "f8c3b836fceabefccfb5cb858ca790051dc62a6d", "version": "1.0.1"},
     "componenta/mimetype-detector": {"directory": "../queue-dependencies/mimetype-detector", "ref": "1e704306e7ddcd041fa65e58ee7811f7ea59d2f5", "version": "3.1.0"},
-    "componenta/number": {"directory": "../queue-dependencies/number", "ref": "82ed52285aa56467688ac6d32688c2d45f77c56c", "version": "1.2.0"},
+    "componenta/number": {"directory": "../queue-dependencies/number", "ref": "59a5566c08d493bfa3c0472623816d4c192f3d5a", "version": "1.2.0"},
     "componenta/password": {"directory": "../queue-dependencies/password", "ref": "35620e58e9254bfef6a46b91f692c179e504c900", "version": "3.0.0"},
     "componenta/path-resolver": {"directory": "../queue-dependencies/path-resolver", "ref": "bffbd6a30a49dc4cd31529a76b04056361d979ef", "version": "1.0.2"},
     "componenta/phone": {"directory": "../queue-dependencies/phone", "ref": "6b7e5550a998479007a99436031205c106d3d08d", "version": "2.0.1"},
