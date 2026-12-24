@@ -29,7 +29,7 @@ because they share the same vendor directory.
 ## Released dependencies
 
 Set up PostgreSQL and PHP with `pdo_pgsql` and `pcntl`. The release fixture uses
-the Queue App checkout at the planned `1.1.0` version and installs published
+the Queue App checkout at the planned `1.1.1` version and installs published
 dependencies through Composer.
 
 ```sh

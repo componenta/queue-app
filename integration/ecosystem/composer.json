@@ -28,7 +28,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "componenta/queue-app": "1.1.0"
+                    "componenta/queue-app": "1.1.1"
                 },
                 "reference": "config"
             }
@@ -144,7 +144,7 @@
                     "componenta/class-finder": "2.4.0",
                     "componenta/clock": "2.1.0",
                     "componenta/config": "4.1.0",
-                    "componenta/cqrs": "5.0.1",
+                    "componenta/cqrs": "5.0.2",
                     "componenta/default-value": "1.0.1",
                     "componenta/di": "6.1.0",
                     "componenta/duration": "2.0.1",
