@@ -13,7 +13,7 @@
     "componenta/duration": {"directory": "../queue-dependencies/duration", "ref": "84731234125f3b5d43a1bd955252f18caf78a698", "version": "2.0.1"},
     "componenta/email": {"directory": "../queue-dependencies/email", "ref": "b4fcb5627db520e6dc6616112b1db153c641e142", "version": "2.0.1"},
     "componenta/file-reader": {"directory": "../queue-dependencies/file-reader", "ref": "c9f7d918b19c05ea1429867ca6139f3a763e7741", "version": "1.1.0"},
-    "componenta/file-writer": {"directory": "../queue-dependencies/file-writer", "ref": "ec1c15828900e00bb11e2f8fa5ba303971628f3e", "version": "1.0.2"},
+    "componenta/file-writer": {"directory": "../queue-dependencies/file-writer", "ref": "208ace59ed6bb24f909667dcb8533df65c658a72", "version": "1.0.2"},
     "componenta/filter": {"directory": "../queue-dependencies/filter", "ref": "afa3defcf536e8c1035bf4fd2968c73a8c72683b", "version": "3.0.2"},
     "componenta/hasher": {"directory": "../queue-dependencies/hasher", "ref": "53fdb04d10345f87c36473f776e8c48b20fbcd22", "version": "2.0.0"},
     "componenta/identity": {"directory": "../queue-dependencies/identity", "ref": "191517b84f7fa5c8d7fb45e3ff697c1d7f752f0a", "version": "1.3.0"},
