@@ -9,7 +9,7 @@
     "componenta/clock": {"directory": "../queue-dependencies/clock", "ref": "23a074476fae1908ef25ca00fe6a2e3e04471293", "version": "2.1.0"},
     "componenta/config": {"directory": "../queue-dependencies/config", "ref": "418d258f1038bb929bf3643d8fb2a329ab51c0a3", "version": "4.1.0"},
     "componenta/default-value": {"directory": "../queue-dependencies/default-value", "ref": "3bd810700f806d8fdec8142e178b406642fce2f8", "version": "1.0.1"},
-    "componenta/di": {"directory": "../queue-dependencies/di", "ref": "c18ae1dc4800c6a7e151982021aa768682820d7d", "version": "6.1.0"},
+    "componenta/di": {"directory": "../queue-dependencies/di", "ref": "73ea7494b566ad770d08778dd017982dff30d8c2", "version": "6.1.0"},
     "componenta/duration": {"directory": "../queue-dependencies/duration", "ref": "84731234125f3b5d43a1bd955252f18caf78a698", "version": "2.0.1"},
     "componenta/email": {"directory": "../queue-dependencies/email", "ref": "b4fcb5627db520e6dc6616112b1db153c641e142", "version": "2.0.1"},
     "componenta/file-reader": {"directory": "../queue-dependencies/file-reader", "ref": "c9f7d918b19c05ea1429867ca6139f3a763e7741", "version": "1.1.0"},
