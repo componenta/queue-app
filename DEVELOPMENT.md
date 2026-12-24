@@ -4,20 +4,7 @@ CI checks the lowest and latest stable dependencies accepted by the production m
 
 ## Reviewed sources
 
-The exact development references are recorded in [tests/dependency-refs.json](tests/dependency-refs.json).
-
-| Package | Development version | Exact source |
-| --- | --- | --- |
-| `componenta/queue` | `1.0.x-dev` | [e940a3c68aa31b890263b238af8758c8be522526](https://github.com/componenta/queue/commit/e940a3c68aa31b890263b238af8758c8be522526) |
-| `componenta/backoff` | `1.0.x-dev` | [45a4a9804fcc399e95cdacc97d1800214fb4a573](https://github.com/componenta/backoff/commit/45a4a9804fcc399e95cdacc97d1800214fb4a573) |
-| `componenta/app` | `6.0.x-dev` | [0a77c0ce0e29d116ccb6a45033f95a2d1f496166](https://github.com/componenta/app/commit/0a77c0ce0e29d116ccb6a45033f95a2d1f496166) |
-| `componenta/di` | `6.0.x-dev` | [e4f19ab9a9f6bd18da85fc52c8d478433a32baec](https://github.com/componenta/di/commit/e4f19ab9a9f6bd18da85fc52c8d478433a32baec) |
-| `componenta/config` | `4.0.x-dev` | [4685e71d86500a7b51f4a773bb3022dd787fba7f](https://github.com/componenta/config/commit/4685e71d86500a7b51f4a773bb3022dd787fba7f) |
-| `componenta/class-finder` | `2.2.x-dev` | [59cfaaa19b9c9c1abaf14464a007dbe9754162b4](https://github.com/componenta/class-finder/commit/59cfaaa19b9c9c1abaf14464a007dbe9754162b4) |
-| `componenta/reflection` | `3.0.x-dev` | [f19a363e9e09a9d32f60c768f16e02fd8c93b631](https://github.com/componenta/reflection/commit/f19a363e9e09a9d32f60c768f16e02fd8c93b631) |
-| `componenta/validation` | `3.2.x-dev` | [183f5481b8df327747fbab35e3088b5330aa3546](https://github.com/componenta/validation/commit/183f5481b8df327747fbab35e3088b5330aa3546) |
-
-The App 6 revision includes `PreparedBuild::isRequired()`. The optional source setup also pins the [File Writer](https://github.com/componenta/file-writer/commit/958ba06fc88f83424a3ab5dab0c7f28387163255) and [Resource Stream Writer](https://github.com/componenta/resource-stream-writer/commit/1d80b96c2a4f5a1c26d3697252c97e6ff0a3e19e) revisions used by App to publish builds.
+The [source list](tests/dependency-refs.json) records the exact commits and projected versions for Queue App and its transitive dependencies. The [ecosystem fixture](integration/ecosystem/README.md) shares these entries and adds CQRS, CQRS Queue, Queue Console and Queue Cycle. Config 4.1 supplies typed service lookups. App uses DI 6.1 and Queue uses Clock 2.1.
 
 ## Commands
 
@@ -31,9 +18,9 @@ composer check
 php examples/scoped-worker.php
 ```
 
-`prepare-dev.php` checks out absent dependencies into the sibling directories specified in the fixture, validates their exact commits and self-declared development aliases, and generates `composer.dev.json` from the production manifest. An existing checkout at another commit or with tracked changes is rejected; the script never resets someone's work. Select the reviewed commit explicitly in a disposable checkout before rerunning.
+`prepare-dev.php` checks out absent dependencies into the sibling directories specified in the fixture, checks their Git revisions, package names and versions against the ecosystem manifest, and generates `composer.dev.json` from the production manifest. An existing checkout at another commit or with tracked changes is rejected; the script never resets someone's work. Select the reviewed commit explicitly in a disposable checkout before rerunning.
 
-Development path repositories affect this root fixture only. They preserve the upstream `*.x-dev` aliases. The fixture accepts development versions of the pinned packages and resolves other dependencies using stable releases. Lock files are local artifacts. The exact Componenta source references are versioned with the fixture.
+Development path repositories affect this root fixture only. They assign the versions projected by the Skeleton build to the pinned sources. Composer resolves other dependencies using stable releases. The local lock files record the resolved graph.
 
 `composer check` runs Pest, PHPStan at maximum level with no ignored errors or baseline, and the PSR-12 style check. `composer cs:fix` formats only this package's `src`, `tests`, `tools`, `examples`, and `benchmarks`. The independent `integration/ecosystem` fixture has its own dependency graph and verification; the package formatter does not descend into it or its vendor directory.
 
@@ -73,7 +60,7 @@ The prepared map is a trusted application build artifact subject to App's file v
 
 The [five-package review](https://github.com/componenta/queue/blob/e940a3c68aa31b890263b238af8758c8be522526/docs/full-review.md)
 records the architecture, stability, security boundaries and measured performance.
-The App suite was repeated with the exact dependencies above: **29 tests / 71
+The original App review recorded: **29 tests / 71
 assertions**, maximum-level PHPStan and PSR-12 checks passed. The real scoped-worker
 example handled and released both tenant resources before acknowledgment.
 

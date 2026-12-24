@@ -26,7 +26,7 @@ jobs:
       - uses: componenta/skeleton/.github/actions/source-packages@2c0aa0e7f18ed503844073c6c363c11c7b0056c8
         with:
           packages: config
-          package-commit: 6fbdf331bb095c781bf94c9d052bbe91872efcfb
+          package-commit: dec6acd617214cdf23e7d06ca4d276aadc8b4ee8
       - if: matrix.dependencies == 'lowest'
         run: composer update --no-interaction --prefer-dist --no-progress --prefer-lowest --prefer-stable
       - if: matrix.dependencies == 'latest'

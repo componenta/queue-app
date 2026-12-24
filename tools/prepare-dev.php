@@ -22,6 +22,8 @@ function run(array $command, string $directory, bool $capture = false): string
 
 $root = dirname(__DIR__);
 $refs = json_decode(file_get_contents($root . '/tests/dependency-refs.json'), true, flags: JSON_THROW_ON_ERROR);
+$ecosystem = json_decode(file_get_contents($root . '/integration/ecosystem/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+$versions = array_merge(...array_column(array_column($ecosystem['repositories'], 'options'), 'versions'));
 $repositories = [];
 foreach ($refs as $package => $specification) {
     if (preg_match('/\Acomponenta\/[a-z-]+\z/', $package) !== 1 || preg_match('/\A[0-9a-f]{40}\z/', $specification['ref']) !== 1) {
@@ -42,8 +44,8 @@ foreach ($refs as $package => $specification) {
         throw new RuntimeException('Existing dependency checkout has tracked changes: ' . $package);
     }
     $manifest = json_decode(file_get_contents($directory . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
-    if (($manifest['name'] ?? null) !== $package || !in_array($specification['version'], $manifest['extra']['branch-alias'] ?? [], true)) {
-        throw new RuntimeException('Development version must match a branch alias declared by its own reviewed package: ' . $package);
+    if (($manifest['name'] ?? null) !== $package || ($versions[$package] ?? null) !== $specification['version']) {
+        throw new RuntimeException('Package name or projected version differs from the reviewed ecosystem: ' . $package);
     }
     $repositories[] = ['type' => 'path', 'url' => $specification['directory'], 'options' => ['symlink' => true, 'versions' => [$package => $specification['version']]]];
     fwrite(STDOUT, $package . ' ' . $specification['ref'] . ' ' . $specification['version'] . PHP_EOL);
@@ -51,10 +53,5 @@ foreach ($refs as $package => $specification) {
 $composer = json_decode(file_get_contents($root . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
 $composer['minimum-stability'] = 'stable';
 $composer['prefer-stable'] = true;
-foreach ($refs as $package => $specification) {
-    $section = array_key_exists($package, $composer['require']) ? 'require' : 'require-dev';
-    $constraint = $composer[$section][$package] ?? '^' . str_replace('.x-dev', '', $specification['version']);
-    $composer[$section][$package] = $constraint . '@dev';
-}
 $composer['repositories'] = $repositories;
 file_put_contents($root . '/composer.dev.json', json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . PHP_EOL);

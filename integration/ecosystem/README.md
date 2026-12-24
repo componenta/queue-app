@@ -5,10 +5,31 @@ graph. It composes all five queue packages with actual App 6, DI 6, Config 4,
 CQRS, Symfony Console and PostgreSQL. The CI fixture tests the current Queue App
 checkout with the rest of the graph resolved from stable releases.
 
-## Reproduce
+## Local working copies
+
+For development with sibling repositories such as `queue-app`, `config` and
+`queue-cycle`, run these commands from `integration/ecosystem` with the isolated
+PostgreSQL settings shown below.
+
+```sh
+python3 prepare-dependencies.py --local
+export COMPOSER=composer.local.json
+composer update
+composer validate --strict --check-lock
+composer test
+```
+
+This mode uses the current files, including uncommitted changes. It checks the
+package names and projected versions and leaves all Git checkouts untouched.
+Preparation checks the transitive Componenta requirements of the sibling manifests. Composer checks the installed paths and projected versions after generating the autoloader and before testing. A release archive cannot satisfy a local source check.
+
+Run `composer update` when switching between local, pinned and release graphs
+because they share the same vendor directory.
+
+## Released dependencies
 
 Set up PostgreSQL and PHP with `pdo_pgsql` and `pcntl`. The release fixture uses
-the Queue App checkout at the planned `1.0.0` version and installs published
+the Queue App checkout at the planned `1.1.0` version and installs published
 dependencies through Composer.
 
 ```sh
@@ -27,11 +48,14 @@ The suite owns random schema and temporary App directory names and removes them
 after each scenario. A missing DSN fails explicitly. Each CI run uploads the lock
 for the graph it tested.
 
-Before the dependencies are released, use a fresh workspace with this repository
+## Pinned sources
+
+Use a fresh workspace with this repository
 checked out as `componenta-queue-app`. Run `python3 prepare-dependencies.py` without
 `--releases`. Run `composer update` and `composer test` with the default
 `composer.json`. The preparation script creates sibling checkouts at the exact commits in
-[dependencies.json](dependencies.json). It refuses to modify existing dirty or
+[the shared source list](../../tests/dependency-refs.json) and
+[the ecosystem additions](dependencies.json). It refuses to modify existing dirty or
 differently pinned checkouts.
 
 ## What it verifies

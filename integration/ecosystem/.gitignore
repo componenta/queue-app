@@ -2,3 +2,5 @@
 /.phpunit.cache/
 /__pycache__/
 /composer.lock
+/composer.local.json
+/composer.local.lock
